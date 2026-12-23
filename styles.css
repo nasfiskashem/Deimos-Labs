@@ -505,6 +505,7 @@ textarea { resize: vertical; }
 .chain .term { font: 500 11px var(--font-mono); fill: var(--oxide); }
 .chain .bond { stroke: rgba(255,255,255,0.3); stroke-width: 1.5; }
 .lib-card .chain { margin: 2px 0 4px; }
+.lib-card .chain-tag { display: block; font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-top: 6px; }
 .lib-card .chain .aa { font-size: 11px; } .lib-card .chain .idx { display: none; } .lib-card .chain .term { font-size: 8px; }
 .lib-card-head { display: flex; justify-content: space-between; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oxide); }
 .lib-card-data { display: flex; gap: 0; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
@@ -522,6 +523,10 @@ textarea { resize: vertical; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .data-table th, .data-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .data-table tr:last-child th, .data-table tr:last-child td { border-bottom: 0; }
+.data-table .num, .comp-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.comp-table thead th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.fig-label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; }
+.fig .fig-label:first-child { margin-top: 0; }
 .data-table th { width: 38%; font-weight: 500; color: var(--muted); background: rgba(255,255,255,0.025); }
 .data-table td.mono { font-size: 0.84rem; letter-spacing: 0.04em; color: var(--fg); word-break: break-word; }
 .data-table td.small { font-size: 0.74rem; }

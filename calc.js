@@ -2,6 +2,7 @@
    window.DL_PEPTIDES (name, mw, sizes) is prepended by build.py. */
 (function () {
   var PEP = window.DL_PEPTIDES || {};
+  var QS = location.search;   // read once: showTab() rewrites the query string
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : NaN; }
   function fmt(n, sig) {
@@ -36,7 +37,7 @@
   // ---------- single peptide ----------
   var sel = $('c-pep');
   if (sel) {
-    Object.keys(PEP).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = PEP[k].name; sel.appendChild(o); });
+    Object.keys(PEP).forEach(function (k) { if (PEP[k].blend) return; var o = document.createElement('option'); o.value = k; o.textContent = PEP[k].name; sel.appendChild(o); });  // blends are handled in blend mode
     sel.addEventListener('change', function () {
       var p = PEP[sel.value]; if (!p) { $('c-mw').value = ''; update(); return; }
       $('c-mw').value = p.mw;
@@ -189,8 +190,8 @@
     });
     // prefill from the query string (product pages link here with ?p=slug&size=5mg)
     try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('p') && PEP[q.get('p')]) { sel.value = q.get('p'); $('c-mw').value = PEP[q.get('p')].mw; }
+      var q = new URLSearchParams(QS);
+      if (q.get('p') && PEP[q.get('p')] && !PEP[q.get('p')].blend) { sel.value = q.get('p'); $('c-mw').value = PEP[q.get('p')].mw; }
       if (q.get('size')) { var sz = /^([\d.]+)\s*(mg|ug|µg)$/.exec(q.get('size')); if (sz) { $('c-mass').value = sz[1]; $('c-mass-u').value = sz[2] === 'mg' ? 'mg' : 'ug'; } }
       ['mass', 'mass-u', 'vol', 'vol-u', 'mw', 'amt', 'amt-u', 'svol', 'svol-u', 'syr'].forEach(function (k) { if (q.has(k) && $('c-' + k)) $('c-' + k).value = q.get(k); });
       if (q.get('solve')) setSolve(q.get('solve'));
@@ -265,6 +266,11 @@
       copyText(lines.join('\n'), $('b-copy-note'));
     });
     addComp(); addComp();
+    // a blend product's page links here with ?mode=blend&p=slug: start from its components and their nominal masses
+    try {
+      var bq = new URLSearchParams(QS), bp = bq.get('p') && PEP[bq.get('p')];
+      if (bp && bp.blend) { comps = bp.blend.map(function (c) { return { name: c.name, mass: String(c.mass) }; }); renderRows(); showTab('panel-blend'); }
+    } catch (e) {}
   }
   gate();
 })();
